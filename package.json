@@ -43,7 +43,7 @@
     "preserve"
   ],
   "dependencies": {
-    "xml-parser-xo": "4.1.7"
+    "xml-parser-xo": "4.1.8"
   },
   "devDependencies": {
     "@babel/core": "^7.15.8",
