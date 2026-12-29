@@ -131,6 +131,18 @@ describe('XML formatter', function () {
         });
     });
 
+    context('should not add whitespace to ignored element content', function() {
+        it('keeps inline content of an ignored path untouched', function() {
+            const output = xmlFormat('<a><pre>x</pre><c/></a>', {ignoredPaths: ['pre'], lineSeparator: '\n'});
+            assert.strictEqual(output, '<a>\n    <pre>x</pre>\n    <c/>\n</a>');
+        });
+
+        it('keeps trailing spaces of an ignored path untouched', function() {
+            const output = xmlFormat('<a><pre>x  </pre></a>', {ignoredPaths: ['pre'], lineSeparator: '\n'});
+            assert.strictEqual(output, '<a>\n    <pre>x  </pre>\n</a>');
+        });
+    });
+
     context('should collapse empty tags when forceSelfClosingEmptyTag=true', function () {
         return assertFormat('test/data15/xml*-input.xml', { forceSelfClosingEmptyTag: true });
     });

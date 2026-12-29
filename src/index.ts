@@ -91,6 +91,9 @@ function newLine(state: XMLFormatterState): void {
 }
 
 function indent(state: XMLFormatterState): void {
+    // Only re-indent the closing tag when it starts on its own line; otherwise
+    // the whitespace belongs to the preserved content and must be left alone.
+    if (!/\n *$/.test(state.content)) return;
     state.content = state.content.replace(/ +$/, '');
     let i;
     for (i = 0; i < state.level; i++) {
