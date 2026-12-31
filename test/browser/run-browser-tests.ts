@@ -3,6 +3,7 @@ import puppeteer, { Browser } from 'puppeteer';
 import handler from 'serve-handler';
 import http from 'http';
 import path from 'path';
+import fs from 'fs';
 import chalk from 'chalk';
 
 const projectRoot = path.resolve(__dirname, '..', '..');
@@ -31,7 +32,14 @@ async function main(): Promise<void> {
 
     let browser: Browser | undefined;
     try {
-        browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] });
+        const executablePath = process.env.PUPPETEER_EXECUTABLE_PATH
+            || ['/repl/tools/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/chromium', '/usr/bin/google-chrome-stable']
+                .find((candidate) => fs.existsSync(candidate));
+        browser = await puppeteer.launch({
+            headless: true,
+            args: ['--no-sandbox'],
+            ...(executablePath ? { executablePath } : {})
+        });
         const page = await browser.newPage();
 
         // Collect console output for debugging
